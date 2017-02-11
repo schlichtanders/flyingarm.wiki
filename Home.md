@@ -13,7 +13,7 @@ Initial Installation
 ====================
 [change keyboard layout permanently](http://askubuntu.com/questions/155424/changing-tty-keyboard-layout-on-a-server):
 ```
-sudo dpkg-reconfigure keyboard-configuration
+sudo dpkg-reconfigure keyboard-configuration 
 ```
 
 [connect to wireless](http://unix.stackexchange.com/questions/186705/how-do-i-use-nmcli-to-create-a-wifi-connection-connect-to-ssid-over-wpa):
@@ -30,5 +30,6 @@ git config --global user.email Stephan.Sahm@gmx.de
 
 install further packages:
 ```
-sudo apt-get install python3-gpiozero
+sudo apt-get update
+sudo apt-get install python3-gpiozero python3-rpi.gpio
 ```

@@ -33,3 +33,5 @@ install further packages:
 sudo apt-get update
 sudo apt-get install python3-gpiozero python3-rpi.gpio
 ```
+see [gpiozero](https://github.com/RPi-Distro/python-gpiozero/tree/v1.3.1.post1), [rpi.gpio](https://sourceforge.net/p/raspberry-gpio-python/wiki/Home/)
+

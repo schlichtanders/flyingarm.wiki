@@ -18,8 +18,8 @@ sudo dpkg-reconfigure keyboard-configuration
 
 [connect to wireless](http://unix.stackexchange.com/questions/186705/how-do-i-use-nmcli-to-create-a-wifi-connection-connect-to-ssid-over-wpa):
 ```
-sudo apt-get install network-manager
-sudo nmtui
+sudo apt-get install network-manager wireless-tools
+sudo nmtui  # Run ``nmtui`` as admin from the command line to initialize WIFI, it is extremely intuitive. 
 ```
 
 [set git global config](https://git-scm.com/book/en/v2/Getting-Started-First-Time-Git-Setup)
@@ -31,7 +31,15 @@ git config --global user.email Stephan.Sahm@gmx.de
 install further packages:
 ```
 sudo apt-get update
-sudo apt-get install python3-gpiozero python3-rpi.gpio
+sudo apt-get install -y python3-gpiozero python3-rpi.gpio
+sudo apt-get install -y htop zsh tmux
 ```
 see [gpiozero](https://github.com/RPi-Distro/python-gpiozero/tree/v1.3.1.post1), [rpi.gpio](https://sourceforge.net/p/raspberry-gpio-python/wiki/Home/)
+
+
+Further Setup
+=============
+zsh
+---
+
 

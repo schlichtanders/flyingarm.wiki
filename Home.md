@@ -33,7 +33,7 @@ install further packages:
 ```
 sudo apt-get update
 sudo apt-get install -y python3-gpiozero python3-rpi.gpio
-sudo apt-get install -y htop zsh tmux
+sudo apt-get install -y htop zsh tmux vim
 ```
 see [gpiozero](https://github.com/RPi-Distro/python-gpiozero/tree/v1.3.1.post1), [rpi.gpio](https://sourceforge.net/p/raspberry-gpio-python/wiki/Home/)
 

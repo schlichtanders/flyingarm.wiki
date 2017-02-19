@@ -17,9 +17,10 @@ sudo dpkg-reconfigure keyboard-configuration
 ```
 
 [connect to wireless](http://unix.stackexchange.com/questions/186705/how-do-i-use-nmcli-to-create-a-wifi-connection-connect-to-ssid-over-wpa):
+Run ``nmtui`` as admin from the command line to initialize WIFI, it is extremely intuitive.
 ```
 sudo apt-get install network-manager wireless-tools
-sudo nmtui  # Run ``nmtui`` as admin from the command line to initialize WIFI, it is extremely intuitive. 
+sudo nmtui 
 ```
 
 [set git global config](https://git-scm.com/book/en/v2/Getting-Started-First-Time-Git-Setup)

@@ -40,6 +40,14 @@ see [gpiozero](https://github.com/RPi-Distro/python-gpiozero/tree/v1.3.1.post1),
 
 Further Setup
 =============
+[wifi](http://askubuntu.com/questions/8568/can-ubuntu-server-connect-to-a-wpa2-encrypted-wireless-network)
+----
+``nmtui`` breaks, ``wpa_supplicant`` breaks, directly setting ``/etc/network/interfaces`` might work (see [here](http://askubuntu.com/questions/464507/ubuntu-14-04-server-wifi-wpa2-personal/464552#464552))
+
+```
+MYWLANDRIVER=`iwconfig | grep -i wl | cut -d" " -f1`
+wpa_passphrase hans > ~/wpa_supplicant.conf  # enter password hereafter
+```
 zsh
 ---
 

@@ -69,8 +69,10 @@ clone this repository
 ---------------------
 ```
 cd 
-git clone https://github.com/schlichtanders/flyingarm
+git clone git@github.com:schlichtanders/flyingarm.git
 ```
+furthermore, we have to setup ssh keys
+TODO...
 
 zsh
 ---

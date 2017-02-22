@@ -46,6 +46,7 @@ Unfortunately there are many tutorials out there which go in entirely different 
 [``nmtui`` breaks, ``wpa_supplicant`` breaks, directly setting ``/etc/network/interfaces`` to static IP didn't work either.]
 
 The following however worked for me:
+
 1. run an elevated shell by e.g. running ``sudo bash`` (this is to be able to export parameters to subprocess which need sudo)
 1. run ``export WLAN=`iwconfig | grep -i wl | cut -d" " -f1` `` to make the name of the network-device easily accessable. Please adapt accordingly if the name is does not start with "wl" for instance.
 1. open ``vim /etc/network/interfaces`` and add the following lines
@@ -56,7 +57,7 @@ The following however worked for me:
     wlan-ssid "THE NAME OF YOUR WIFI NETWORK"
     wlan-psk "THE PASSWORD OF YOUR WIFI NETWORK"
     ```
-    Things in `<` and `>` refer to special keys referring to a vim feature
+    Things inbetween `<` and `>` refer to special keys referring to a vim feature
 
 1. reboot
 1. in case reboot again
@@ -64,7 +65,21 @@ The following however worked for me:
 DNS
 ---
 
+clone this repository
+---------------------
+```
+cd 
+git clone https://github.com/schlichtanders/flyingarm
+```
+
 zsh
 ---
-
+1. run ``chsh -s $(which zsh)`` and confirm with password.
+1. On next login zsh will be available and asks for initial configuration. Take the recommendations by pressing "2".
+1. install oh-my-zsh by running ``sh -c "$(curl -fsSL https://raw.githubusercontent.com/robbyrussell/oh-my-zsh/master/tools/install.sh)"``
+1. make a symbolic link to the `.zshrc` in this repository by running:
+    ```
+    cd
+    ln -s flyingarm/.zshrc .zshrc
+    ```
 

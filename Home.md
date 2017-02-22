@@ -78,6 +78,7 @@ zsh
 1. On next login zsh will be available and asks for initial configuration. Take the recommendations by pressing "2".
 1. install oh-my-zsh by running ``sh -c "$(curl -fsSL https://raw.githubusercontent.com/robbyrussell/oh-my-zsh/master/tools/install.sh)"``
 1. install additional autocompletions ``git clone https://github.com/zsh-users/zsh-completions ~/.oh-my-zsh/custom/plugins/zsh-completions``
+1. install syntax highlighting ``git clone https://github.com/zsh-users/zsh-syntax-highlighting.git ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-syntax-highlighting``
 1. make a symbolic link to the `.zshrc` in this repository by running:
 
     ```

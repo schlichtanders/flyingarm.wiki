@@ -40,14 +40,27 @@ see [gpiozero](https://github.com/RPi-Distro/python-gpiozero/tree/v1.3.1.post1),
 
 Further Setup
 =============
-[wifi](http://askubuntu.com/questions/8568/can-ubuntu-server-connect-to-a-wpa2-encrypted-wireless-network)
+wifi
 ----
-``nmtui`` breaks, ``wpa_supplicant`` breaks, directly setting ``/etc/network/interfaces`` might work (see [here](http://askubuntu.com/questions/464507/ubuntu-14-04-server-wifi-wpa2-personal/464552#464552))
+Unfortunately there are many tutorials out there which go in entirely different directions and many don't work break with an undocumented/hard-to-find error.
+[``nmtui`` breaks, ``wpa_supplicant`` breaks, directly setting ``/etc/network/interfaces`` to static IP didn't work either.]
 
-```
-MYWLANDRIVER=`iwconfig | grep -i wl | cut -d" " -f1`
-wpa_passphrase hans > ~/wpa_supplicant.conf  # enter password hereafter
-```
+The following however worked for me:
+1. run an elevated shell by e.g. running ``sudo bash`` (this is to be able to export parameters to subprocess which need sudo)
+1. run ``export WLAN=`iwconfig | grep -i wl | cut -d" " -f1` `` to make the name of the network-device easily accessable. Please adapt accordingly if the name is does not start with "wl" for instance.
+1. open ``vim /etc/network/interfaces`` and add the following lines
+    ```
+    auto <CTRL+r>=$WLAN<ENTER>
+    allow-hotplug <CTRL+r>=$WLAN<ENTER>
+    iface <CTRL+r>=$WLAN<ENTER> inet dhcp
+    wlan-ssid "THE NAME OF YOUR WIFI NETWORK"
+    wlan-psk "THE PASSWORD OF YOUR WIFI NETWORK"
+    ```
+    Things in `<` and `>` refer to special keys referring to a vim feature
+
+1. reboot
+1. in case reboot again
+
 zsh
 ---
 

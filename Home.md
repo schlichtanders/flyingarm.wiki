@@ -19,7 +19,7 @@ sudo dpkg-reconfigure keyboard-configuration
 [connect to wireless](http://unix.stackexchange.com/questions/186705/how-do-i-use-nmcli-to-create-a-wifi-connection-connect-to-ssid-over-wpa):
 Run ``nmtui`` as admin from the command line to initialize WIFI, it is extremely intuitive.
 ```
-sudo apt-get install network-manager wireless-tools wpasupplicant
+sudo apt install network-manager wireless-tools wpasupplicant
 sudo nmtui 
 ```
 
@@ -31,9 +31,9 @@ git config --global user.email Stephan.Sahm@gmx.de
 
 install further packages:
 ```
-sudo apt-get update
-sudo apt-get install -y python3-gpiozero python3-rpi.gpio
-sudo apt-get install -y htop zsh tmux vim psmisc
+sudo apt update
+sudo apt install -y python3-gpiozero python3-rpi.gpio
+sudo apt install -y htop zsh tmux vim psmisc
 ```
 see [gpiozero](https://github.com/RPi-Distro/python-gpiozero/tree/v1.3.1.post1), [rpi.gpio](https://sourceforge.net/p/raspberry-gpio-python/wiki/Home/)
 

@@ -61,6 +61,9 @@ The following however worked for me:
 1. reboot
 1. in case reboot again
 
+DNS
+---
+
 zsh
 ---
 

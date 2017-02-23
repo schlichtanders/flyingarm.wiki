@@ -72,7 +72,13 @@ cd
 git clone git@github.com:schlichtanders/flyingarm.git
 ```
 furthermore, we have to setup ssh keys
-TODO...
+- For generating the ssh keys see [githubs help](https://help.github.com/articles/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent/)
+- For adding them to github via command line use the github api e.g. like described [here]
+(http://unix.stackexchange.com/questions/136894/command-line-method-or-programmatically-add-ssh-key-to-github-com-user-account) use:
+
+    ```
+    curl -u "schlichtanders" --data "{\"title\":\"rasp2key\", \"key\":\"$(cat ~/.ssh/id_rsa.pub)\"}" https://api.github.com/user/keys
+    ```
 
 zsh
 ---

@@ -40,6 +40,17 @@ see [gpiozero](https://github.com/RPi-Distro/python-gpiozero/tree/v1.3.1.post1),
 
 Further Setup
 =============
+
+Capslock -> Escape
+------------------
+[taken from https://www.emacswiki.org/emacs/MovingTheCtrlKey#toc9]
+
+1. edit the file ``/etc/default/keyboard``
+1. change the line which reads ``XKBOPTIONS=""`` to ``XKBOPTIONS="caps:escape"``	(Some people prefer "caps:swapeescape"), save and close
+1. run ``sudo dpkg-reconfigure -phigh console-setup``
+
+
+
 wifi DHCP
 ---------
 Unfortunately there are many tutorials out there which go in entirely different directions and many don't work break with an undocumented/hard-to-find error.

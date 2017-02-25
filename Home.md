@@ -62,6 +62,14 @@ The following however worked for me:
 1. reboot
 1. in case reboot again
 
+alternatively 
+- reduce DNS "Lease Pool End" from 192.168.0.254 to 192.168.0.200 for instance
+- use 
+    ```
+    iface <CTRL+r>=$WLAN<ENTER> inet static
+        address 192.168.0.201
+    ```
+
 DNS
 ---
 

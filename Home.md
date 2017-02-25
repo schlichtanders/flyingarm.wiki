@@ -99,8 +99,15 @@ in general you can get network information from
 - ``iwconfig``
 
 
-DNS
+dns
 ---
+use http://www.duckdns.org/faqs.jsp
+to it seemed to be the best, it is directly supported by my current router, and has several tutorials on how to configure it on everything imaginable.
+
+Alternative free dns server: 
+- supported by router: [changeip](https://www.changeip.com/dns.php), [dnsexit](http://www.dnsexit.com/), [dnsdynamic](http://dnsdynamic.org/)
+- others: [afraid](https://freedns.afraid.org/), [xname](http://www.xname.org/)
+- my favourit order: duckdns, changeip, afraid, dnsexit, xname, dnsdynamic
 
 clone this repository
 ---------------------

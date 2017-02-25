@@ -40,12 +40,12 @@ see [gpiozero](https://github.com/RPi-Distro/python-gpiozero/tree/v1.3.1.post1),
 
 Further Setup
 =============
-wifi
-----
+wifi DHCP
+---------
 Unfortunately there are many tutorials out there which go in entirely different directions and many don't work break with an undocumented/hard-to-find error.
 [``nmtui`` breaks, ``wpa_supplicant`` breaks, directly setting ``/etc/network/interfaces`` to static IP didn't work either.]
 
-The following however worked for me:
+The following however worked for me (DHCP):
 
 1. run an elevated shell by e.g. running ``sudo bash`` (this is to be able to export parameters to subprocess which need sudo)
 1. run ``export WLAN=`iwconfig | grep -i wl | cut -d" " -f1` `` to make the name of the network-device easily accessable. Please adapt accordingly if the name is does not start with "wl" for instance.
@@ -62,13 +62,31 @@ The following however worked for me:
 1. reboot
 1. in case reboot again
 
-alternatively 
-- reduce DNS "Lease Pool End" from 192.168.0.254 to 192.168.0.200 for instance
-- use 
+
+WIFI static local IP
+--------------------
+I tried a lot to get the IP static and finally I was able to do so:
+
+1. go to Router Configuration at 192.168.0.1, go to Network, go to LAN, and reduce DNS "Lease Pool End" from 192.168.0.254 to 192.168.0.200 (for instance)
+1. first set up WIFI via DHCP from above
+1. again `sudo bash` and ``export WLAN=`iwconfig | grep -i wl | cut -d" " -f1` ``
+1. `sudo vim /etc/network/interfaces`, comment out the dhcp configuration and add the following:
+
     ```
+    auto <CTRL+r>=$WLAN<ENTER>
     iface <CTRL+r>=$WLAN<ENTER> inet static
-        address 192.168.0.201
+    address 192.168.201  # not within DHCP range, but I think still within netmask
+    netmask <usually 255.255.255.0 | or see `ifconfig` (networkmask, broadcast address)>
+    gateway <usually 192.168.0.1 | router info at 192.168.0.1 / Network / LAN / IPv4 Address>
+    dns-nameservers <router info at 192.168.0.1 / Network / WAN / IPv4 DNS Servers |  or look at output of [`nmcli device show $WLAN [or your iface ]| grep IP4`](http://askubuntu.com/questions/191563/how-to-view-the-dns-address-assigned-by-dhcp)> 
     ```
+
+in general you can get network information from 
+- the admin page of the router
+- `ifconfig`
+- `nmcli`
+- ``iwconfig``
+
 
 DNS
 ---
